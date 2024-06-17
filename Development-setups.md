@@ -4,8 +4,9 @@
 1. Node
 2. Package Manager
 3. Typescript
-4. Linters & Prettier
-5. Vscode settings (Optional)
+4. Setting up development server
+5. Linters & Prettier
+6. Vscode settings (Optional)
 
 
 ## Long read
@@ -29,4 +30,85 @@ For compiling a node project using a typescript codebase you need a `ts-node` an
 > ts-node is a TypeScript execution engine and REPL for Node.js.
 > It JIT transforms TypeScript into JavaScript, enabling you to directly execute TypeScript on Node.js without precompiling. 
 
-To allow project to all `.ts` file to be turn into javascript we needed `tsconfig.json` to allow what are the output of the typescript file looks like. Here are notable needed to be 
+To allow project to all `.ts` file to be turn into javascript we needed `tsconfig.json` to allow what are the output of the typescript file looks like. Here are notable needed to be added:
+
+```
+// tsconfig.json
+{
+ "ts-node": {
+    "files": true,
+    "require": ["tsconfig-paths/register"]
+  },
+  "compilerOptions": {
+     "target": "ES5",
+     "module": "CommonJS",
+     "outputDir": "build",
+     ...
+  }
+  ...
+}
+```
+
+`tsconfig-paths/register` allows you to traverse folder without using relative paths such as this `import {IMAGE_URL} from ../../../constants/environments` this allows us to use this format `import {IMAGE_URL} from constants/environments`. and also on the output folder it can still be imported and can be still find by its folder
+
+On the `package.json`, the script commands looks like this to execute the build and running the ouput
+
+```
+// package.json
+{
+   "scripts": {
+      "build": "tsc",
+      "run": "node -r ts-node/register -r tsconfig-paths/register build/index.js",
+      "build:run": "tsc && node -r ts-node/register -r tsconfig-paths/register build/index.js",
+      ...
+   },
+   ...
+}
+```
+
+### 4. Development server
+To allow reload upon changes, we need `nodemon` to load all the changes upon save. You needed to create a `nodemon.json` and it should contain this.
+
+```
+{
+  "restartable": "rs",
+  "ignore": [".git", "node_modules/**/node_modules"],
+  "exec": "ts-node ./index.ts",
+  "watch": ["./src", "./index.ts"]
+}
+```
+This watches the `src` folder and `index.ts` file, if there are changes on this it will automatically rerun the project to its latest changes
+
+on the `package.json` the only use this command to run the created `nodemon.json`
+
+```
+// package.json
+{
+   "scripts": {
+     ...
+     "dev": "nodemon",
+   },
+   ...
+}
+```
+
+### 5. Linters & Prettier
+Linters allows the project to have set of coding rules to be followed and discover problems with their JavaScript code without executing it
+
+Here is the documentation, [Eslint setup](https://typescript-eslint.io/getting-started/legacy-eslint-setup)
+
+```pnpm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint typescript```
+
+Create a `.eslintrc.cjs`
+
+```
+/* eslint-env node */
+module.exports = {
+  extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended'],
+  parser: '@typescript-eslint/parser',
+  plugins: ['@typescript-eslint'],
+  root: true,
+};
+```
+
+Next is installing prettier, however
