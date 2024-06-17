@@ -1,14 +1,11 @@
 # Here are the documentation process of what are the needed for starting up the project for developers
 
-### TLDR: Here are breakdown of needed requirements to have the development startup needed
+## TLDR: Here are breakdown of needed requirements to have the development startup needed
 1. Node
 2. Package Manager
 3. Typescript
 4. Linters & Prettier
 5. Vscode settings (Optional)
-
-
-***
 
 
 ## Long read
