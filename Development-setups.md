@@ -95,7 +95,7 @@ on the `package.json` the only use this command to run the created `nodemon.json
 ### 5. Linters & Prettier
 Linters allows the project to have set of coding rules to be followed and discover problems with their JavaScript code without executing it
 
-Here is the documentation, [Eslint setup](https://typescript-eslint.io/getting-started/legacy-eslint-setup)
+Here is the documentation, [Eslint setup](https://typescript-eslint.io/getting-started/legacy-eslint-setup). I am using a legacy eslint setup for this project
 
 ```pnpm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint typescript```
 
@@ -111,4 +111,61 @@ module.exports = {
 };
 ```
 
-Next is installing prettier, however
+Next is installing prettier, however there are always conflicts when running both linters and prettier, however there is a way to configure to disable linters rule when installing with prettier. Using this link [Integrating with Linters](https://prettier.io/docs/en/integrating-with-linters.html)
+
+Here are the basics
+
+```npm install --save-dev eslint-config-prettier```
+
+```
+// .eslintrc.cjs
+{
+  "extends": [
+    "some-other-config-you-use",
+    "prettier"
+  ]
+}
+```
+
+> This plugin works best if you disable all other ESLint rules relating to code formatting, and only enable rules that detect potential bugs. If another active ESLint rule disagrees with prettier about how code should be formatted, it will be impossible to avoid lint errors. Our recommended configuration automatically enables [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier) to disable all formatting-related ESLint rules.
+
+```
+npm install --save-dev eslint-plugin-prettier eslint-config-prettier
+npm install --save-dev --save-exact prettier
+```
+
+To apply the plugin and config of prettier on eslint use this following code
+
+```
+// .eslintrc.cjs
+{
+  "extends": ["plugin:prettier/recommended"]
+}
+```
+
+and on the `.prettierrc` as a prettier config you will add this
+
+```
+{
+  "trailingComma": "es5",
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": false,
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "crlf"
+}
+```
+
+6. Vscode settings (Optional)
+If you are using VsCode as your IDE you needed to create a a folder called `.vscode` and a `settings.json` file that contains
+
+```
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.eol": "\r\n"
+}
+```
+
+This will allow the other developer to have consistent settings for the IDE
