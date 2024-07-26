@@ -2,7 +2,7 @@
 
 using [https://dbdiagram.io/home](dbdiagram)
 
-![Ecommerce](https://github.com/user-attachments/assets/3bada5ce-a4cb-4533-9d6e-174b07db8dec)
+![Ecommerce (1)](https://github.com/user-attachments/assets/5debbdb9-76e2-46c1-afa3-b4a8085d88ff)
 
 ```
 Table users {
@@ -13,6 +13,8 @@ Table users {
   city string
   country string
   image string
+  password string
+  salt string
 }
 
 Table follows {
